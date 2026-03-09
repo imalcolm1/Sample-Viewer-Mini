@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <RootNamespace>SampleViewerMini</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Data\NapervilleGasUtilities.geodatabase" />
+    <None Remove="Data\Peoria AZ Fire Map Mobile2.pdf" />
+    <None Remove="Data\PacificSouthWest\*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Data\NapervilleGasUtilities.geodatabase">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\Peoria AZ Fire Map Mobile2.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Data\PacificSouthWest\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Esri.ArcGISRuntime.Toolkit.WPF" Version="200.8.1" />
+    <PackageReference Include="Esri.ArcGISRuntime.WPF">
+      <Version>300.0.0-daily4898</Version>
+    </PackageReference>
+    <PackageReference Include="Esri.Calcite.WPF" Version="1.0.0" />
+  </ItemGroup>
+
+</Project>
